@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Supply Chain Management System</h1>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard -->
+    <section class="dashboard">
+      <div class="card">
+        <h2 id="totalProducts">0</h2>
+        <p>Total Products</p>
+      </div>
+      <div class="card">
+        <h2 id="totalOrders">0</h2>
+        <p>Total Orders</p>
+      </div>
+      <div class="card">
+        <h2 id="totalDelivered">0</h2>
+        <p>Delivered Orders</p>
+      </div>
+      <div class="card">
+        <h2 id="totalPending">0</h2>
+        <p>Pending Orders</p>
+      </div>
+    </section>
+
+    <!-- Product Form -->
+    <section class="box">
+      <h2>Add Product</h2>
+      <form id="productForm">
+        <div class="form-group">
+          <input type="text" id="productName" placeholder="Product Name" required />
+          <input type="number" id="productQty" placeholder="Quantity" required />
+          <input type="text" id="supplierName" placeholder="Supplier Name" required />
+          <button type="submit">Add Product</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Order Form -->
+    <section class="box">
+      <h2>Add Order</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <input type="text" id="customerName" placeholder="Customer Name" required />
+          <input type="text" id="orderProduct" placeholder="Product Name" required />
+          <input type="number" id="orderQty" placeholder="Order Quantity" required />
+          <select id="shipmentStatus" required>
+            <option value="">Select Shipment Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+          <button type="submit">Add Order</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search -->
+    <section class="box">
+      <h2>Search Product</h2>
+      <input type="text" id="searchInput" placeholder="Search by product name..." />
+    </section>
+
+    <!-- Product List -->
+    <section class="box">
+      <h2>Product List</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product Name</th>
+              <th>Quantity</th>
+              <th>Supplier</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Order List -->
+    <section class="box">
+      <h2>Order List</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Status</th>
+              <th>Update</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
